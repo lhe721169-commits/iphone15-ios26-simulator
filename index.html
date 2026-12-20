@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#11131d">
+<title>iPhone 15 · iOS 26 Simulator</title>
+<style>
+:root{--glass:rgba(255,255,255,.2);--line:rgba(255,255,255,.28);--ink:#fff;--muted:rgba(255,255,255,.72);--accent:#9bd8ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;background:#090b12;color:var(--ink)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#stage{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 22% 18%,#d2a7bc 0,transparent 35%),radial-gradient(ellipse at 80% 28%,#6f8db8 0,transparent 37%),radial-gradient(ellipse at 52% 90%,#9a719f 0,transparent 43%),linear-gradient(145deg,#263d59,#171b30 55%,#392c46);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:-20%;background:linear-gradient(125deg,transparent 25%,rgba(255,255,255,.12) 42%,transparent 57%);filter:blur(28px);transform:rotate(-15deg);pointer-events:none}
+#status{position:absolute;z-index:30;top:0;left:0;right:0;height:55px;padding:13px 27px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;font-weight:650;letter-spacing:.1px}
+.status-right{display:flex;gap:6px;align-items:center;font-size:13px}
+.signal{letter-spacing:-3px;font-size:17px}.battery{width:23px;height:11px;border:1.5px solid white;border-radius:3px;position:relative;margin-left:2px}.battery:before{content:"";position:absolute;inset:2px;background:#fff;border-radius:1px}.battery:after{content:"";position:absolute;right:-3.5px;top:3px;width:2px;height:4px;background:#fff;border-radius:0 2px 2px 0}
+#island{position:absolute;z-index:31;top:9px;left:50%;transform:translateX(-50%);width:116px;height:34px;background:#050505;border-radius:22px;box-shadow:0 1px 2px #0008;transition:width .25s}
+#lock,#home,#appview,#control{position:absolute;inset:0;transition:opacity .32s,transform .32s}
+#lock{z-index:10;display:flex;align-items:center;flex-direction:column;padding-top:max(92px,12vh);text-align:center}
+.lock-date{font-size:17px;font-weight:550;text-shadow:0 1px 12px #0005}
+.lock-time{font-size:clamp(78px,21vw,106px);line-height:1.02;font-weight:250;letter-spacing:-5px;text-shadow:0 2px 22px #0004}
+.lock-widgets{display:flex;gap:12px;margin-top:34px;width:calc(100% - 48px);max-width:360px}
+.lock-widget{flex:1;min-height:76px;padding:13px 12px;border:1px solid var(--line);background:rgba(255,255,255,.17);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);border-radius:23px;text-align:left;box-shadow:0 8px 25px #0001}
+.lock-widget small{display:block;color:#ffffffc9;font-size:11px;margin-bottom:7px}.lock-widget strong{font-size:16px;font-weight:650}
+.lock-bottom{position:absolute;bottom:calc(44px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-between;padding:0 38px;align-items:center}
+.round-control{width:47px;height:47px;border-radius:50%;background:rgba(20,20,30,.35);border:1px solid #ffffff50;backdrop-filter:blur(15px);font-size:20px}
+.unlock-hint{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;font-size:12px;color:#ffffffbd;letter-spacing:.4px}
+#home{z-index:5;opacity:0;pointer-events:none;transform:scale(1.035);padding:calc(65px + env(safe-area-inset-top)) 22px calc(100px + env(safe-area-inset-bottom))}
+.widget-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.home-widget{height:116px;padding:14px;border-radius:25px;background:rgba(255,255,255,.19);border:1px solid #ffffff35;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:0 9px 28px #0002}
+.home-widget .wlabel{font-size:12px;color:#ffffffc9}.weather-temp{font-size:32px;font-weight:300;margin-top:5px}.weather-desc{font-size:11px;color:#ffffffd1}.calendar-day{font-size:12px;margin-top:8px}.calendar-num{font-size:31px;font-weight:300;line-height:1.05}
+#appgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:9px;row-gap:18px}
+.appicon{display:flex;align-items:center;flex-direction:column;gap:6px;min-width:0;background:transparent;padding:0}
+.icon-art{width:min(16vw,62px);height:min(16vw,62px);border-radius:22%;display:flex;align-items:center;justify-content:center;font-size:min(9vw,34px);box-shadow:0 5px 13px #0003,inset 0 1px 1px #ffffff65;position:relative;overflow:hidden}
+.icon-art:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff38,transparent 48%);pointer-events:none}
+.app-label{font-size:11px;text-shadow:0 1px 4px #0008;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dock{position:absolute;z-index:7;bottom:calc(17px + env(safe-area-inset-bottom));left:18px;right:18px;height:83px;border-radius:28px;background:rgba(255,255,255,.2);border:1px solid #ffffff42;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:space-evenly;padding:8px}
+.dock .icon-art{width:min(15vw,58px);height:min(15vw,58px)}
+#appview{z-index:20;background:#f5f5f8;color:#16171b;opacity:0;pointer-events:none;transform:translateY(16px);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.appbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid #0000000c;background:#ffffffd9;backdrop-filter:blur(20px)}
+.backbtn{color:#1687ed;background:none;font-size:16px;padding:8px 0}.app-title{font-weight:700;font-size:17px}.app-action{color:#1687ed;background:none;font-size:14px}
+#appcontent{flex:1;overflow:auto;padding:17px 16px 35px;overscroll-behavior:contain}
+#appcontent::-webkit-scrollbar{display:none}
+.app-home-title{font-size:29px;font-weight:750;letter-spacing:-.8px;margin:4px 0 17px}
+.card{background:white;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 1px 5px #0000000a}
+.muted{color:#8a8b91;font-size:13px}.rowline{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f2}.rowline:last-child{border:0}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#f4c6d9,#8eabd8);display:grid;place-items:center;font-weight:700;color:white;flex-shrink:0}
+.pill{display:inline-block;background:#f0f1f5;border-radius:30px;padding:7px 12px;font-size:12px;margin:4px 4px 4px 0}
+.actionbtn{background:#1687ed;color:white;border-radius:12px;padding:11px 16px;font-weight:650}
+.fakeinput{background:#f0f1f4;color:#92949b;border-radius:12px;padding:12px;margin:10px 0}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.photo{aspect-ratio:1;background:linear-gradient(135deg,#c6d5e8,#d9b9c7 55%,#7b8ba5);display:grid;place-items:center;font-size:27px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px auto;max-width:300px}.key{height:62px;border-radius:18px;background:#ececf1;color:#222;font-size:23px}
+#control{z-index:40;background:rgba(20,25,40,.94);backdrop-filter:blur(35px);padding:70px 22px 30px;opacity:0;pointer-events:none;transform:translateY(-10px)}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control-tile{min-height:90px;border-radius:22px;background:#ffffff24;padding:18px}.control-tile strong{display:block;font-size:16px;margin-top:9px}.brightness{margin-top:14px;width:100%;accent-color:white}
+.home-indicator{position:absolute;z-index:50;bottom:calc(7px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:135px;height:5px;border-radius:9px;background:#fff;box-shadow:0 1px 4px #0005;cursor:pointer}
+#appview~.home-indicator{background:#222}
+#toast{position:absolute;z-index:60;top:60px;left:50%;transform:translateX(-50%);background:#20212bdd;color:white;padding:10px 16px;border-radius:18px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.hidden{display:none!important}
+@media(min-width:600px){#stage{max-width:430px;height:min(92vh,900px);margin:4vh auto;border:8px solid #25252b;border-radius:48px;box-shadow:0 20px 80px #0008}body{background:#111}#status{padding-top:13px}#lock{padding-top:105px}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="status"><span id="statusTime">9:41</span><span class="status-right"><span class="signal">▂▄▆</span><span>Wi‑Fi</span><span class="battery"></span></span></div>
+ <div id="island"></div>
+ <section id="lock">
+  <div class="lock-date" id="lockDate">12月20日 星期日</div>
+  <div class="lock-time" id="lockTime">9:41</div>
+  <div class="lock-widgets">
+   <div class="lock-widget"><small>天气 · 亚特兰大</small><strong>☀️ 18°　晴朗</strong></div>
+   <div class="lock-widget"><small>日历 · 今天</small><strong>没有日程安排</strong></div>
+  </div>
+  <div class="lock-bottom"><button class="round-control" id="flash">◉</button><button class="round-control" id="cameraQuick">⌑</button></div>
+  <div class="unlock-hint">向上轻扫以解锁</div>
+ </section>
+ <section id="home">
+  <div class="widget-grid">
+   <div class="home-widget"><div class="wlabel">天气 · 亚特兰大</div><div class="weather-temp">18° ☀️</div><div class="weather-desc">晴朗 · 最高 21°</div></div>
+   <div class="home-widget"><div class="wlabel">日历　星期日</div><div class="calendar-day" id="calendarMonth">12月</div><div class="calendar-num" id="calendarNumber">20</div><div class="weather-desc">今天暂无日程</div></div>
+  </div>
+  <div id="appgrid"></div>
+ </section>
+ <div class="dock" id="dock"></div>
+ <section id="appview">
+  <header class="appbar"><button class="backbtn" id="backHome">‹ 主屏幕</button><div class="app-title" id="appTitle">应用</div><button class="app-action" id="appMore">•••</button></header>
+  <main id="appcontent"></main>
+ </section>
+ <section id="control">
+  <h2 style="font-size:29px;margin:0 0 22px">控制中心</h2>
+  <div class="control-grid">
+   <div class="control-tile">✈️<strong>飞行模式</strong></div><div class="control-tile">◉<strong>无线局域网</strong></div>
+   <div class="control-tile">◉<strong>蓝牙</strong></div><div class="control-tile">☾<strong>专注模式</strong></div>
+  </div>
+  <div class="control-tile" style="margin-top:12px">☀️<strong>亮度</strong><input class="brightness" type="range" min="20" max="100" value="85"></div>
+  <button id="closeControl" class="actionbtn" style="margin-top:18px">完成</button>
+ </section>
+ <div class="home-indicator" id="homeIndicator"></div>
+ <div id="toast"></div>
+</div>
+<script>
+const apps=[
+ {id:"phone",name:"电话",emoji:"☎️",bg:"linear-gradient(145deg,#5edb91,#13a65c)"},
+ {id:"messages",name:"信息",emoji:"💬",bg:"linear-gradient(145deg,#74e78c,#22b95b)"},
+ {id:"camera",name:"相机",emoji:"📷",bg:"linear-gradient(145deg,#666,#17191e)"},
+ {id:"photos",name:"照片",emoji:"🌈",bg:"#fff"},
+ {id:"instagram",name:"Instagram",emoji:"◎",bg:"linear-gradient(135deg,#7045c7,#e83d79,#f5a342)"},
+ {id:"x",name:"X",emoji:"𝕏",bg:"#050505"},
+ {id:"threads",name:"Threads",emoji:"＠",bg:"#111"},
+ {id:"sns",name:"SNS",emoji:"♡",bg:"linear-gradient(145deg,#ff8db1,#df4b81)"},
+ {id:"naver",name:"NAVER",emoji:"N",bg:"linear-gradient(145deg,#24d17b,#00a95c)"},
+ {id:"kakao",name:"KakaoTalk",emoji:"💬",bg:"#ffe500"},
+ {id:"safari",name:"Safari",emoji:"🧭",bg:"linear-gradient(145deg,#78d9ff,#1677ed)"},
+ {id:"maps",name:"地图",emoji:"🗺️",bg:"#f5f5f5"},
+ {id:"weather",name:"天气",emoji:"🌤️",bg:"linear-gradient(145deg,#67c9ff,#267be7)"},
+ {id:"calendar",name:"日历",emoji:"20",bg:"#fff"},
+ {id:"notes",name:"备忘录",emoji:"📝",bg:"linear-gradient(145deg,#fff,#f1d95c)"},
+ {id:"settings",name:"设置",emoji:"⚙️",bg:"linear-gradient(145deg,#d8dce3,#818995)"},
+ {id:"music",name:"音乐",emoji:"♫",bg:"linear-gradient(145deg,#fa8aa8,#e52e55)"},
+ {id:"appstore",name:"App Store",emoji:"A",bg:"linear-gradient(145deg,#67c8ff,#1768d5)"}
+];
+const dockIds=["phone","safari","messages","music"];
+const grid=document.getElementById("appgrid"),dock=document.getElementById("dock");
+function iconMarkup(a){return '<span class="icon-art" style="background:'+a.bg+';color:'+(a.id==="photos"||a.id==="calendar"||a.id==="kakao"||a.id==="maps"||a.id==="notes"?'#333':'white')+'">'+a.emoji+'</span><span class="app-label">'+a.name+'</span>'}
+apps.filter(a=>!dockIds.includes(a.id)).forEach(a=>{const b=document.createElement("button");b.className="appicon";b.innerHTML=iconMarkup(a);b.addEventListener("click",()=>openApp(a.id));grid.appendChild(b)});
+dockIds.forEach(id=>{const a=apps.find(x=>x.id===id),b=document.createElement("button");b.className="appicon";b.innerHTML=iconMarkup(a);b.addEventListener("click",()=>openApp(id));dock.appendChild(b)});
+const $=id=>document.getElementById(id);
+function updateClock(){const d=new Date();$("statusTime").textContent=d.toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});$("lockTime").textContent=d.toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false});$("lockDate").textContent=d.toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"long"});$("calendarMonth").textContent=(d.getMonth()+1)+"月";$("calendarNumber").textContent=d.getDate()}
+updateClock();setInterval(updateClock,15000);
+let unlocked=false,currentApp=null;
+function unlock(){if(unlocked)return;unlocked=true;$("lock").style.opacity="0";$("lock").style.transform="translateY(-25px)";$("lock").style.pointerEvents="none";$("home").style.opacity="1";$("home").style.transform="none";$("home").style.pointerEvents="auto";$("dock").style.opacity="1"}
+function goHome(){ $("appview").style.opacity="0";$("appview").style.pointerEvents="none";$("appview").style.transform="translateY(16px)";$("home").style.opacity="1";$("home").style.pointerEvents="auto";$("dock").style.opacity="1";$("dock").style.pointerEvents="auto";$("control").style.opacity="0";$("control").style.pointerEvents="none";currentApp=null}
+function openApp(id){if(!unlocked)unlock();const a=apps.find(x=>x.id===id);if(!a)return;currentApp=id;$("appTitle").textContent=a.name;$("home").style.opacity="0";$("home").style.pointerEvents="none";$("dock").style.opacity="0";$("dock").style.pointerEvents="none";$("appview").style.opacity="1";$("appview").style.pointerEvents="auto";$("appview").style.transform="none";renderApp(id)}
+function toast(s){const t=$("toast");t.textContent=s;t.style.opacity="1";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.opacity="0",1800)}
+function card(s){return '<div class="card">'+s+'</div>'}
+function renderApp(id){
+ let c="";
+ const heading=t=>'<div class="app-home-title">'+t+'</div>';
+ const row=(emoji,title,sub)=>'<div class="rowline"><div class="avatar">'+emoji+'</div><div style="flex:1"><b>'+title+'</b><div class="muted">'+sub+'</div></div><span style="color:#aaa">›</span></div>';
+ if(id==="instagram")c=heading("Instagram")+card('<div style="display:flex;gap:15px;overflow:auto;text-align:center">'+["你的快拍","好友","minji","jake","sunghoon"].map((n,i)=>'<div style="min-width:60px"><div class="avatar" style="width:57px;height:57px;margin:auto;border:3px solid #e85a8a">'+["＋","🐰","🌷","🦊","🐧"][i]+'</div><small>'+n+'</small></div>').join("")+'</div>')+card(row("🐰","minji","今天好天气 ☀️")+row("🦊","jake","周末见！")+row("🌷","daily life","新的照片分享"));
+ else if(id==="x")c=heading("为你推荐")+card('<b>正在发生</b><p>韩国 · 热门话题</p><p>#오늘의记录　 #日常分享</p>')+card(row("𝕏","daily_j","今天也要好好生活。")+row("🐈","cat diary","刚刚发布了一条动态")+row("🌙","moon","좋은 하루 ✨"));
+ else if(id==="threads")c=heading("Threads")+card('<b>为你推荐</b><p>把此刻的想法写下来。</p><button class="actionbtn" onclick="toast(\'已打开新帖编辑\')">发帖</button>')+card(row("🌿","daily note","今天的天空很漂亮。")+row("☁️","cloud","最近在听什么歌？"));
+ else if(id==="sns")c=heading("SNS")+card('<b>动态</b><p>你的社交动态会显示在这里。</p><button class="actionbtn" onclick="toast(\'已创建动态草稿\')">＋ 发布动态</button>')+card(row("♡","好友动态","分享了新的照片")+row("🌸","我的好友","更新了个人主页"));
+ else if(id==="naver")c=heading("NAVER")+card('<div style="text-align:center;color:#03c75a;font-size:45px;font-weight:800">N</div><div class="fakeinput">⌕ 搜索 NAVER</div><div style="display:flex;justify-content:space-around;color:#555;font-size:13px"><span>新闻</span><span>娱乐</span><span>体育</span><span>购物</span></div>')+card('<b>今日资讯</b><p>最新新闻与热门内容</p><p class="muted">搜索、发现你感兴趣的内容</p>');
+ else if(id==="kakao")c=heading("KakaoTalk")+card('<div class="fakeinput">⌕ 搜索</div>'+row("ㅇㅇ","ㅇㅇ","最近的聊天记录")+row("🧸","제이크","ㅋㅋㅋㅋ")+row("🌙","친구","晚点见！")+row("🐣","단체방","今天 12:30"))+'<div class="muted" style="text-align:center">聊天内容为模拟演示，可继续扩展。</div>';
+ else if(id==="phone")c=heading("个人收藏")+card(row("☎️","语音留言","暂无新留言"))+card('<b>最近通话</b>'+row("👤","未知来电","今天 10:24")+row("👤","妈妈","昨天 19:10")+row("👤","제이크","昨天 15:32"))+card('<div style="text-align:center"><button class="actionbtn" onclick="toast(\'拨号功能为演示模式\')">拨号键盘</button></div>');
+ else if(id==="messages")c=heading("信息")+card('<div class="fakeinput">⌕ 搜索</div>'+row("👩","妈妈","好的，知道啦")+row("🧑","제이크","到家告诉我")+row("👥","家人群","收到！"));
+ else if(id==="camera")c=heading("相机")+card('<div style="height:270px;border-radius:16px;background:radial-gradient(circle at 50% 42%,#6c7481,#161a22 60%,#08090c);display:flex;align-items:end;justify-content:center;padding:22px;color:white">相机预览（模拟）</div><div style="display:flex;justify-content:space-around;align-items:center;padding:15px"><span>图库</span><button onclick="toast(\'已拍摄模拟照片\')" style="width:60px;height:60px;border-radius:50%;background:white;border:5px solid #ddd"></button><span>切换</span></div>');
+ else if(id==="photos")c=heading("照片")+card('<b>图库</b><p class="muted">最近项目 · 12张照片</p><div class="photo-grid">'+Array.from({length:12},(_,i)=>'<div class="photo">'+["🌅","🌷","🌃","🐈","🌊","☁️","🌸","🎧","🌿","🍰","🌙","📷"][i]+'</div>').join("")+'</div>');
+ else if(id==="weather")c=heading("天气")+card('<div style="text-align:center"><div class="muted">亚特兰大</div><div style="font-size:65px;font-weight:250">18°</div><div>☀️ 晴朗</div><div class="muted">最高 21° · 最低 12°</div></div>')+card('<b>未来几小时</b><p>☀️ 现在　☀️ 15时　🌤️ 18时　☾ 21时</p>');
+ else if(id==="calendar")c=heading("日历")+card('<div style="text-align:center"><div class="muted">2026年12月</div><div style="font-size:30px;margin:10px">20　星期日</div><p>今天没有日程安排</p></div>')+card('<b>即将到来</b><p class="muted">没有更多日程</p>');
+ else if(id==="notes")c=heading("备忘录")+card('<button class="actionbtn" onclick="toast(\'新建备忘录\')">＋ 新建备忘录</button>'+row("📝","备忘录","点按以开始编辑")+row("📌","已固定","你的灵感记录"));
+ else if(id==="settings")c=heading("设置")+card(row("👤","Apple账户","登录、iCloud 等")+row("✈️","飞行模式","关闭")+row("◉","无线局域网","已连接")+row("🔵","蓝牙","打开")+row("🔔","通知","管理通知")+row("🖼️","墙纸","自定义主屏幕和锁定屏幕")+row("🔋","电池","电量 100%"));
+ else if(id==="safari")c=heading("Safari")+card('<div class="fakeinput">⌕ 搜索或输入网站名称</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;padding:10px">'+["🌐","▶️","N","𝕏","◎","＋"].map(x=>'<div style="background:#f0f1f5;border-radius:14px;padding:18px;font-size:24px">'+x+'</div>').join("")+'</div>');
+ else if(id==="maps")c=heading("地图")+card('<div style="height:270px;border-radius:16px;background:linear-gradient(35deg,#d8e6d5,#f0e8d4,#c8dce7);display:grid;place-items:center;color:#576b60">📍 地图预览（模拟）</div><div class="fakeinput">⌕ 搜索地点</div>');
+ else if(id==="music")c=heading("音乐")+card('<div style="height:190px;border-radius:16px;background:linear-gradient(135deg,#f59bb4,#a33e77);display:grid;place-items:center;color:white;font-size:55px">♫</div><h3>为你推荐</h3><p>今日精选播放列表</p><button class="actionbtn" onclick="toast(\'正在播放演示音频\')">▶ 播放</button>');
+ else if(id==="appstore")c=heading("App Store")+card('<b>为你推荐</b><div style="height:130px;border-radius:15px;background:linear-gradient(120deg,#75cfff,#4767ce);margin:12px 0;padding:18px;color:white"><h2>发现精彩应用</h2>探索更多可能</div>'+row("🎮","热门游戏","立即探索")+row("📱","精选应用","编辑推荐"));
+ $("appcontent").innerHTML=c;
+}
+$("backHome").onclick=goHome;$("homeIndicator").onclick=()=>{if($("control").style.opacity==="1"){$("control").style.opacity="0";$("control").style.pointerEvents="none"}else if(currentApp)goHome();else if(!unlocked)unlock()};
+$("closeControl").onclick=()=>{$("control").style.opacity="0";$("control").style.pointerEvents="none"};
+$("flash").onclick=()=>toast("手电筒（模拟）");$("cameraQuick").onclick=()=>openApp("camera");
+let startY=0,startX=0;
+$("stage").addEventListener("touchstart",e=>{startY=e.touches[0].clientY;startX=e.touches[0].clientX},{passive:true});
+$("stage").addEventListener("touchend",e=>{const dy=e.changedTouches[0].clientY-startY,dx=e.changedTouches[0].clientX-startX;if(startY<65&&dy>70&&unlocked&&!currentApp){$("control").style.opacity="1";$("control").style.pointerEvents="auto"}else if(dy< -55&&!unlocked)unlock();else if(dy< -75&&currentApp)goHome();},{passive:true});
+$("status").addEventListener("click",()=>{if(unlocked&&!currentApp){$("control").style.opacity="1";$("control").style.pointerEvents="auto"}});
+$("appMore").onclick=()=>toast("更多选项（演示）");
+</script>
+</div>
+</body>
+</html>
